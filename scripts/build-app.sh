@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 swift build -c release
 app=build/ha_hud.app
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp Resources/AppIcon.icns "$app/Contents/Resources/"
 cp "$(swift build -c release --show-bin-path)/HAHud" "$app/Contents/MacOS/"
 cp Resources/Info.plist "$app/Contents/"
 codesign --force --sign - "$app"

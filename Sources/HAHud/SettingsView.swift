@@ -68,6 +68,10 @@ struct SettingsView: View {
                 .toggleStyle(.checkbox)
             }
             .frame(height: 300)
+
+            Divider()
+
+            LoginItemToggle()
         }
         .padding(20)
         .frame(width: 440)
