@@ -17,6 +17,10 @@ if [ "${1:-}" = "--install" ]; then
     pkill -x HAHud || true
     rm -rf /Applications/ha_hud.app
     cp -R "$app" /Applications/
+    # Leave one copy behind, or Spotlight and Launchpad list the app twice.
+    lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+    "$lsregister" -u "$PWD/$app" || true
+    rm -rf "$app"
     open /Applications/ha_hud.app
     echo "Installed and opened /Applications/ha_hud.app"
 fi
